@@ -1,0 +1,4 @@
+date,audience,message,decision,risk,next_step
+2026-05-31,Executive review,Migration cockpit and cutoff warnings are the highest-confidence next builds because they reduce launch risk and unblock client-facing communication.,Approve Sprint 1 scope,Metric definitions must be locked before launch readiness is client visible.,Product to publish blocker taxonomy and KPI definitions.
+2026-06-03,Client success,High-risk legacy accounts need a single owner and one next action before go-live review.,Escalate launches below 70 readiness,Support contacts may rise if migration copy is unclear.,Review migration state labels with support leads.
+2026-06-07,Engineering and design,Backlog is sequenced around P0 operational risk before attendee package discovery.,Hold P1 package builder until first P0 acceptance test passes,Design prototype may outrun validated data dependencies.,QA to run readiness gate on three pilot launches.

@@ -1,17 +1,14 @@
--- Priority queue foundation
-select
-  entity_id,
-  avg(risk_score) as avg_risk_score,
-  avg(quality_score) as avg_quality_score,
-  sum(value_pool) as value_pool
-from daily_metrics
-group by 1
-order by avg_risk_score desc;
+-- Example checks for a warehouse implementation of this artifact.
 
--- Action readiness
-select
-  action_type,
-  avg(expected_lift_pct) as expected_lift,
-  avg(effort_hours) as effort_hours
-from recommended_actions
-group by 1;
+select launch_id, count(*) as daily_rows
+from daily_metrics
+group by launch_id
+having count(*) != 35;
+
+select launch_id, readiness_score, data_quality_score
+from launches
+where readiness_score < 70 and data_quality_score < 80;
+
+select bet_id, initiative, priority_score
+from product_bets
+order by priority_score desc;

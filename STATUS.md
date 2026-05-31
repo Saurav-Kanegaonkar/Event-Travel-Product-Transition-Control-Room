@@ -1,7 +1,6 @@
 # Status
 
-- Project: Event Travel Product Transition Control Room
-- GitHub: https://github.com/Saurav-Kanegaonkar/Event-Travel-Product-Transition-Control-Room
-- Status: complete
-- Resume Link Ready: Yes
-- Last update: Created to locked pipeline standards with multiple data sources, analysis artifacts, scripts, screenshot, and distinct artifact framing.
+- Status: upgraded through the Portfolio Artifact Upgrade Workflow.
+- Artifact type: Product Transition PRD and Roadmap Control Room.
+- Data: deterministic synthetic data, documented in `data/README.md` and `data_dictionary.md`.
+- Public README uses company-domain language and does not name the target company.

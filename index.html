@@ -5,49 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Event Travel Product Transition Control Room</title>
   <link rel="stylesheet" href="src/styles.css">
+  <script src="src/app.js" defer></script>
 </head>
-<body style="--accent:#dc2626;--bg:#fff1f2">
+<body>
   <main class="shell">
     <header class="hero">
-      <div>
-        <p class="eyebrow">Ops Console / event travel product roadmaps, legacy client transitions, launch readiness, and group booking KPIs</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Product management artifact</p>
         <h1>Event Travel Product Transition Control Room</h1>
+        <p>
+          A roadmap, launch readiness, and PRD operating pack for a product manager owning event travel booking,
+          legacy client transition, and new product launch execution.
+        </p>
       </div>
-      <aside>
-        <b>Purpose</b>
-        <span>Turn messy client launch-level signals into a ranked operating artifact with recommendations a stakeholder can act on.</span>
-      </aside>
+      <section class="decision-card" aria-label="Current product decision">
+        <span>Recommended decision</span>
+        <strong id="hero-decision">Loading roadmap decision...</strong>
+        <p id="hero-tradeoff">Reading generated product data.</p>
+      </section>
     </header>
-    <section class="metrics">
-      <article><span>Modeled rows</span><strong>6.0K+</strong><em>source-style</em></article>
-      <article><span>Ranked queue</span><strong>25</strong><em>client launchs</em></article>
-      <article><span>Action pool</span><strong>220</strong><em>candidates</em></article>
-      <article><span>Review time</span><strong>-6 hrs</strong><em>weekly</em></article>
+
+    <section class="metric-strip" id="metric-strip" aria-label="Portfolio summary"></section>
+
+    <nav class="tabs" aria-label="Artifact surfaces">
+      <button type="button" class="active" data-view="roadmap">Roadmap Priority</button>
+      <button type="button" data-view="transition">Transition Readiness</button>
+      <button type="button" data-view="prd">PRD and KPI Pack</button>
+    </nav>
+
+    <section class="surface active" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-heading">
+        <p class="eyebrow">Surface 1</p>
+        <h2 id="roadmap-title">Roadmap prioritization and trade-offs</h2>
+        <p>Shows how the PM decides which product bet earns capacity, which work stays in discovery, and what trade-off is being made.</p>
+      </div>
+      <div class="two-column">
+        <article class="panel">
+          <div class="panel-title">
+            <h3>Prioritized product bets</h3>
+            <span>RICE plus risk and revenue modifiers</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Initiative</th>
+                  <th>Area</th>
+                  <th>Score</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody id="roadmap-table"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel narrative">
+          <div class="panel-title">
+            <h3>Product readout</h3>
+            <span>Stakeholder-ready summary</span>
+          </div>
+          <div id="roadmap-readout"></div>
+        </article>
+      </div>
     </section>
-    <section class="main-grid">
-      <article class="panel lead">
-        <p class="eyebrow">Launch blockers</p>
-        <h2>Priority queue</h2>
-        <table>
-          <thead><tr><th>client launch</th><th>Signal</th><th>Risk</th><th>Next move</th></tr></thead>
-          <tbody>
-            <tr><td>Segment A</td><td>Feedback loop</td><td>High</td><td>Escalate with source check</td></tr>
-            <tr><td>Segment B</td><td>Execution queue</td><td>Medium</td><td>Test with clear owner</td></tr>
-            <tr><td>Segment C</td><td>Quality gap</td><td>Watch</td><td>Document metric definition</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="panel narrative">
-        <p class="eyebrow">What the analysis says</p>
-        <h2>Recommendations over screenshots</h2>
-        <p>The artifact is built around decisions, not dashboard decoration: each source table feeds a ranked queue, and each queue item resolves into a recommendation.</p>
-        <p>The strongest opportunities appear where performance upside, measurement quality, and operating readiness overlap.</p>
-      </article>
+
+    <section class="surface" id="transition" aria-labelledby="transition-title">
+      <div class="section-heading">
+        <p class="eyebrow">Surface 2</p>
+        <h2 id="transition-title">Legacy transition and launch readiness</h2>
+        <p>Ranks client launches by risk, blocker load, support friction, data quality, urgency, and expected business impact.</p>
+      </div>
+      <div class="two-column">
+        <article class="panel">
+          <div class="panel-title">
+            <h3>Launch priority queue</h3>
+            <span>Highest risk reviewed first</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Launch</th>
+                  <th>Readiness</th>
+                  <th>Risk</th>
+                  <th>Next scrum action</th>
+                </tr>
+              </thead>
+              <tbody id="launch-table"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">
+            <h3>Scrum operating plan</h3>
+            <span>Capacity, blockers, decisions</span>
+          </div>
+          <div id="sprint-plan" class="stack"></div>
+        </article>
+      </div>
     </section>
-    <section class="recommendations">
-      <article><b>01</b><h3>Validate</h3><p>Confirm source definitions before scaling the insight into recurring reporting.</p></article>
-      <article><b>02</b><h3>Prioritize</h3><p>Move the highest-value client launch segment into the next operating review.</p></article>
-      <article><b>03</b><h3>Automate</h3><p>Convert the queue into a stakeholder-ready digest for repeated decisions.</p></article>
+
+    <section class="surface" id="prd" aria-labelledby="prd-title">
+      <div class="section-heading">
+        <p class="eyebrow">Surface 3</p>
+        <h2 id="prd-title">PRD, acceptance criteria, and KPI instrumentation</h2>
+        <p>Connects discovery, requirements, sprint readiness, KPI definitions, and stakeholder communication into one product pack.</p>
+      </div>
+      <div class="three-column">
+        <article class="panel">
+          <div class="panel-title">
+            <h3>PRD backlog</h3>
+            <span>User stories and acceptance criteria</span>
+          </div>
+          <div id="prd-backlog" class="stack"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">
+            <h3>KPI tree</h3>
+            <span>Metric ownership and instrumentation</span>
+          </div>
+          <div id="kpi-tree" class="stack"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title">
+            <h3>Stakeholder updates</h3>
+            <span>Status, risks, next steps</span>
+          </div>
+          <div id="stakeholder-updates" class="stack"></div>
+        </article>
+      </div>
     </section>
   </main>
 </body>

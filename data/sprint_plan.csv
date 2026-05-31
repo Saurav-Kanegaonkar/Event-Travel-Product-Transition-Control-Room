@@ -1,0 +1,5 @@
+sprint,ceremony,squad,capacity_points,committed_points,blocked_points,top_backlog_item,decision_needed,stakeholder
+Sprint 1,Backlog refinement,"Product, engineering, design",26,21,3,Legacy account migration cockpit,Approve migration state taxonomy,Client success
+Sprint 1,Daily scrum,"Engineering, QA",26,21,3,Room block cutoff warning system,Confirm hotel feed freshness threshold,Hotel operations
+Sprint 2,Sprint planning,"Product, design, analytics",24,21,5,Guided hotel package builder,Select package ranking pilot event,Growth
+Sprint 2,Stakeholder review,"Product, finance, support",24,21,5,Payment plan eligibility rules,Approve decline reason copy,Finance

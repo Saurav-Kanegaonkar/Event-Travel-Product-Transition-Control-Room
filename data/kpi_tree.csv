@@ -1,0 +1,6 @@
+kpi,level,formula,owner,baseline,target,instrumentation_status
+Qualified booking conversion,North star input,Completed hotel bookings divided by qualified booking sessions,Product,6.4%,7.5%,Event taxonomy ready
+Migration readiness,Launch health,"Weighted score across data quality, blocker closure, QA pass, and owner assignment",Product operations,73,85,Modeled in this artifact
+Support friction,Customer experience,Support tickets per 100 bookings by event and product area,Support,3.8,2.6,Needs tagged contact reasons
+Room night forecast attainment,Business outcome,Booked room nights divided by forecast room nights,Hotel operations,81%,92%,Available after feed freshness gate
+Payment plan recovery,Checkout health,Recovered payment plan sessions divided by failed payment plan sessions,Payments,18%,28%,Requires checkout reason code
